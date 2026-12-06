@@ -1,0 +1,41 @@
+{
+  "name": "evmbox-launcher",
+  "version": "1.0.0",
+  "description": "Evmbox Minecraft Launcher",
+  "main": "main.js",
+  "author": "Evmbox",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "minecraft-launcher-core": "^3.18.0",
+    "msmc": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "me.aternos.evmbox.launcher",
+    "productName": "Evmbox Launcher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "style.css",
+      "logo.png",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "Evmbox-Launcher.exe"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'">
+  <title>Evmbox Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <header>
+        <img class="logo" src="logo.png" alt="" width="132" height="132">
+        <h1>Evmbox</h1>
+        <p class="sub">BoxPvP sunucusu</p>
+      </header>
+
+      <div class="status" id="status" aria-live="polite">
+        <span class="dot" id="dot"></span>
+        <span id="statusText">Sunucu durumu kontrol ediliyor</span>
+      </div>
+
+      <div class="seg" role="group" aria-label="Giriş türü">
+        <button type="button" id="modeOffline" class="on">Kullanıcı adı</button>
+        <button type="button" id="modeMs">Microsoft hesabı</button>
+      </div>
+
+      <label id="nameRow">Oyun adın
+        <input id="username" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Steve">
+      </label>
+
+      <div class="row">
+        <label>Sürüm
+          <select id="version"></select>
+        </label>
+        <label>RAM
+          <select id="ram">
+            <option value="1">1 GB</option>
+            <option value="2">2 GB</option>
+            <option value="3">3 GB</option>
+            <option value="4">4 GB</option>
+            <option value="6">6 GB</option>
+            <option value="8">8 GB</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="check"><input type="checkbox" id="mods"> Optimizasyon modlarını kur (Fabric, Sodium, Lithium ve diğerleri)</label>
+
+      <button type="button" id="play" class="play">Oyna</button>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <section class="board">
+      <div class="progress" id="progressWrap">
+        <div class="progress-label" id="progressLabel">Hazır</div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+      </div>
+      <pre class="log" id="log" tabindex="0" aria-label="Kayıt"></pre>
+      <div class="foot">
+        <button type="button" id="folder" class="link">Oyun klasörünü aç</button>
+        <button type="button" id="refresh" class="link">Sunucu durumunu yenile</button>
+      </div>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
